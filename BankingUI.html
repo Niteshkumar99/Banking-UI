@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banking UI</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .bank-card {
+        background: #ffffff;
+        width: 90%;
+        max-width: 400px;
+        padding: 25px;
+        border-radius: 18px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        text-align: center;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        background: linear-gradient(90deg, #ff512f, #f09819);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .balance {
+        background: linear-gradient(135deg, #43cea2, #185a9d);
+        color: white;
+        padding: 20px;
+        border-radius: 15px;
+        font-size: 22px;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 25px rgba(24,90,157,0.4);
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        border-radius: 10px;
+        border: 2px solid #ddd;
+        outline: none;
+        margin-bottom: 15px;
+    }
+
+    input:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 10px rgba(102,126,234,0.4);
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 12px;
+    }
+
+    button {
+        flex: 1;
+        padding: 12px;
+        font-size: 15px;
+        font-weight: bold;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        color: white;
+        transition: 0.3s;
+    }
+
+    .deposit {
+        background: linear-gradient(90deg, #56ab2f, #a8e063);
+    }
+
+    .withdraw {
+        background: linear-gradient(90deg, #ff416c, #ff4b2b);
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    .msg {
+        margin-top: 15px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 480px) {
+        .bank-card {
+            padding: 20px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="bank-card">
+    <h2>My Bank Account</h2>
+
+    <div class="balance">
+        Balance: ₹ <span id="balance">1000</span>
+    </div>
+
+    <input type="number" id="amount" placeholder="Enter amount">
+
+    <div class="btn-group">
+        <button class="deposit" onclick="deposit()">Deposit</button>
+        <button class="withdraw" onclick="withdraw()">Withdraw</button>
+    </div>
+
+    <div class="msg" id="message"></div>
+</div>
+
+<script>
+    let balance = 1000;
+
+    function deposit() {
+        let amt = Number(document.getElementById("amount").value);
+        let msg = document.getElementById("message");
+
+        if (amt <= 0) {
+            msg.style.color = "red";
+            msg.innerText = "Enter a valid amount!";
+            return;
+        }
+
+        balance += amt;
+        document.getElementById("balance").innerText = balance;
+        msg.style.color = "green";
+        msg.innerText = "Amount deposited successfully!";
+        document.getElementById("amount").value = "";
+    }
+
+    function withdraw() {
+        let amt = Number(document.getElementById("amount").value);
+        let msg = document.getElementById("message");
+
+        if (amt <= 0) {
+            msg.style.color = "red";
+            msg.innerText = "Enter a valid amount!";
+            return;
+        }
+
+        if (amt > balance) {
+            msg.style.color = "red";
+            msg.innerText = "Insufficient balance!";
+            return;
+        }
+
+        balance -= amt;
+        document.getElementById("balance").innerText = balance;
+        msg.style.color = "green";
+        msg.innerText = "Amount withdrawn successfully!";
+        document.getElementById("amount").value = "";
+    }
+</script>
+
+</body>
+</html>
